@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GMail Clone — Demo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <button id="composeBtn" class="compose">Compose</button>
+      <nav class="folders">
+        <button data-folder="inbox" class="active">Inbox <span id="inboxCount" class="count"></span></button>
+        <button data-folder="sent">Sent <span id="sentCount" class="count"></span></button>
+        <button data-folder="starred">Starred <span id="starCount" class="count"></span></button>
+        <button data-folder="archive">Archive <span id="archCount" class="count"></span></button>
+        <button data-folder="trash">Trash <span id="trashCount" class="count"></span></button>
+      </nav>
+
+      <hr/>
+
+      <div class="labels">
+        <h4>Labels</h4>
+        <button data-label="work">Work</button>
+        <button data-label="personal">Personal</button>
+        <button data-label="finance">Finance</button>
+      </div>
+
+      <hr/>
+      <div class="small">Demo Gmail clone • Local-only • No backend</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <input id="search" type="search" placeholder="Search mail (sender, subject, body)..." />
+        <div class="top-actions">
+          <button id="refreshBtn" title="Refresh">⟳</button>
+        </div>
+      </header>
+
+      <section class="content">
+        <section class="list-pane">
+          <div class="list-toolbar">
+            <div>
+              <input id="selectAll" type="checkbox" />
+              <button id="archiveBtn">Archive</button>
+              <button id="deleteBtn">Delete</button>
+              <button id="markReadBtn">Mark read</button>
+              <button id="starBtn">Star</button>
+            </div>
+            <div class="current-view" id="currentView">Inbox</div>
+          </div>
+
+          <ul id="emailList" class="email-list">
+            <!-- email rows appended here -->
+          </ul>
+        </section>
+
+        <section class="detail-pane" id="detailPane">
+          <div class="empty-detail">
+            <h3>Select an email to read</h3>
+            <p>Or click Compose to write a new message.</p>
+          </div>
+          <article class="email-detail" style="display:none;">
+            <header>
+              <h2 id="detailSubject"></h2>
+              <div class="meta">
+                <span id="detailFrom"></span>
+                <span id="detailDate" class="muted"></span>
+              </div>
+            </header>
+            <div id="detailBody" class="body"></div>
+            <div class="detail-actions">
+              <button id="detailArchive">Archive</button>
+              <button id="detailDelete">Delete</button>
+              <button id="detailReply">Reply</button>
+            </div>
+          </article>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <!-- Compose Modal -->
+  <div id="composeModal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <header>
+        <h3>Compose</h3>
+        <button id="closeCompose">✕</button>
+      </header>
+      <div class="modal-body">
+        <input id="toInput" placeholder="To (comma separated)" />
+        <input id="subjectInput" placeholder="Subject" />
+        <textarea id="bodyInput" rows="8" placeholder="Write your message..."></textarea>
+        <div class="modal-actions">
+          <select id="labelSelect">
+            <option value="">No label</option>
+            <option value="work">Work</option>
+            <option value="personal">Personal</option>
+            <option value="finance">Finance</option>
+          </select>
+          <button id="sendBtn" class="primary">Send</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
